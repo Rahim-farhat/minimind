@@ -178,28 +178,30 @@ export default async function initGame() {
               type: "classification",
               sprite: "classification-station",
               description: "D\u00e9couvrez comment les machines apprennent \u00e0 partir des donn\u00e9es",
-              position: { x: -800, y: -600 }
+              position: { x: -1050, y: -500
+                
+               }
             },
             {
               name: "Station Langage Naturel",
               type: "chatbot",
               sprite: "chatbot-station",
               description: "Explorez comment l'IA comprend et g\u00e9n\u00e8re le langage humain",
-              position: { x: 800, y: -600 }
+              position: { x: 1230, y: -300 }
             },
             {
               name: "Station Vision par Ordinateur",
               type: "image-recognition",
               sprite: "image-recognition-station",
               description: "Apprenez comment les ordinateurs 'voient' et analysent les images",
-              position: { x: -800, y: 800 }
+              position: { x: -1070, y: 680 }
             },
             {
               name: "Station Deep Learning",
               type: "data-sovereignty",
               sprite: "data-sovereignty-station",
               description: "Plongez dans le monde des r\u00e9seaux de neurones profonds",
-              position: { x: 800, y: 800 }
+              position: { x: 1250, y: 500 }
             }
           ];
 
