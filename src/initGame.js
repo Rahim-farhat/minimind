@@ -133,7 +133,7 @@ export default async function initGame() {
 
   // Progress indicator
   const progressText = k.add([
-    k.text(`Push away the logos: ${pushedLogosCount}/${totalLogos}`, {
+    k.text(`Repoussez les logos : ${pushedLogosCount}/${totalLogos}`, {
       font: "ibm-bold",
       size: 32,
     }),
@@ -146,9 +146,9 @@ export default async function initGame() {
 
   // Update progress text
   const updateProgress = () => {
-    progressText.text = `Push away the logos: ${pushedLogosCount}/${totalLogos}`;
+    progressText.text = `Repoussez les logos : ${pushedLogosCount}/${totalLogos}`;
     if (pushedLogosCount === totalLogos) {
-      progressText.text = "All logos cleared! Explore the sections!";
+      progressText.text = "Tous les logos sont repouss\u00e9s ! Explorez les stations !";
       k.wait(3, () => {
         k.destroy(progressText);
       });
@@ -174,32 +174,34 @@ export default async function initGame() {
           // Create and show stations ONLY after all logos are pushed
           const stations = [
             {
-              name: "Classification Hut",
+              name: "Station Apprentissage Automatique",
               type: "classification",
               sprite: "classification-station",
-              description: "Upload images to classify hardware as 'réparable' or 'obsolète' using TF.js KNN",
-              position: { x: -800, y: -600 }
+              description: "D\u00e9couvrez comment les machines apprennent \u00e0 partir des donn\u00e9es",
+              position: { x: -1050, y: -500
+                
+               }
             },
             {
-              name: "Chatbot Tower",
+              name: "Station Langage Naturel",
               type: "chatbot",
               sprite: "chatbot-station",
-              description: "Ask NIRD queries like 'Linux migration?' and inspect AI responses",
-              position: { x: 800, y: -600 }
+              description: "Explorez comment l'IA comprend et g\u00e9n\u00e8re le langage humain",
+              position: { x: 1230, y: -300 }
             },
             {
-              name: "Image Recog Lab",
+              name: "Station Vision par Ordinateur",
               type: "image-recognition",
               sprite: "image-recognition-station",
-              description: "Use webcam to detect 'libre vs. proprio' software with MobileNet",
-              position: { x: -800, y: 800 }
+              description: "Apprenez comment les ordinateurs 'voient' et analysent les images",
+              position: { x: -1070, y: 680 }
             },
             {
-              name: "Data Sovereignty Post",
+              name: "Station Deep Learning",
               type: "data-sovereignty",
               sprite: "data-sovereignty-station",
-              description: "Take quiz to classify risks and tweak model thresholds",
-              position: { x: 800, y: 800 }
+              description: "Plongez dans le monde des r\u00e9seaux de neurones profonds",
+              position: { x: 1250, y: 500 }
             }
           ];
 
