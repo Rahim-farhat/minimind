@@ -131,26 +131,38 @@ export default async function initGame() {
   const allSections = [];
 
 
+  // Progress indicator background
+  const progressBg = k.add([
+    k.rect(500, 60, { radius: 10 }),
+    k.pos(k.center().x, 50),
+    k.anchor("center"),
+    k.color(0, 0, 0),
+    k.opacity(0.4),
+    k.fixed(),
+    k.z(999),
+  ]);
+
   // Progress indicator
   const progressText = k.add([
-    k.text(`Repoussez les logos : ${pushedLogosCount}/${totalLogos}`, {
+    k.text(`🎯 Repoussez les logos : ${pushedLogosCount}/${totalLogos}`, {
       font: "ibm-bold",
       size: 32,
     }),
     k.pos(k.center().x, 50),
     k.anchor("center"),
-    k.color(k.Color.fromHex(PALETTE.color1)),
+    k.color(255, 220, 50),
     k.fixed(),
     k.z(1000),
   ]);
 
   // Update progress text
   const updateProgress = () => {
-    progressText.text = `Repoussez les logos : ${pushedLogosCount}/${totalLogos}`;
+    progressText.text = `🎯 Repoussez les logos : ${pushedLogosCount}/${totalLogos}`;
     if (pushedLogosCount === totalLogos) {
-      progressText.text = "Tous les logos sont repouss\u00e9s ! Explorez les stations !";
+      progressText.text = "✅ Tous les logos sont repoussés ! 🎉 Explorez les stations !";
       k.wait(3, () => {
         k.destroy(progressText);
+        k.destroy(progressBg);
       });
     }
   };
@@ -174,33 +186,31 @@ export default async function initGame() {
           // Create and show stations ONLY after all logos are pushed
           const stations = [
             {
-              name: "Station Apprentissage Automatique",
+              name: "Station \nClassification",
               type: "classification",
               sprite: "classification-station",
-              description: "D\u00e9couvrez comment les machines apprennent \u00e0 partir des donn\u00e9es",
-              position: { x: -1050, y: -500
-                
-               }
+              description: "🎓 Découvrez comment les machines apprennent à partir des données 📊",
+              position: { x: -1050, y: -500 }
             },
             {
-              name: "Station Langage Naturel",
+              name: "Station \nLangage Naturel",
               type: "chatbot",
               sprite: "chatbot-station",
-              description: "Explorez comment l'IA comprend et g\u00e9n\u00e8re le langage humain",
+              description: "🗣️ Explorez comment l'IA comprend et génère le langage humain 📝",
               position: { x: 1230, y: -300 }
             },
             {
-              name: "Station Vision par Ordinateur",
+              name: "Station Vision \npar Ordinateur",
               type: "image-recognition",
               sprite: "image-recognition-station",
-              description: "Apprenez comment les ordinateurs 'voient' et analysent les images",
+              description: "📸 Apprenez comment les ordinateurs 'voient' et analysent les images 🔍",
               position: { x: -1070, y: 680 }
             },
             {
               name: "Station Deep Learning",
               type: "data-sovereignty",
               sprite: "data-sovereignty-station",
-              description: "Plongez dans le monde des r\u00e9seaux de neurones profonds",
+              description: "🔬 Plongez dans le monde fascinant des réseaux de neurones profonds 🌐",
               position: { x: 1250, y: 500 }
             }
           ];
