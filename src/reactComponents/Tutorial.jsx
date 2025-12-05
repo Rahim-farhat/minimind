@@ -2,19 +2,19 @@ import { useAtom } from "jotai";
 import { isTutorialVisibleAtom, tutorialPhaseAtom } from "../store";
 
 const tutorialStory = [
-    "Welcome, Guardian...",
-    "You are a school guardian from the Viking era, awakened in the year 2025.",
-    "Your sacred duty: protect the halls of learning from those who would control knowledge.",
-    "But the enemies you face are unlike any you've known...",
-    "They are the Big Tech Giants - corporations that seek to monopolize information and control minds.",
-    "Adobe, AWS, Apple, Google, Microsoft, Teams... They surround the school, blocking independence and safety.",
-    "Your mission is clear: Push these invaders away from the school grounds!",
-    "Use your strength to drive each logo far from the center.",
-    "Only when all six enemies are banished will the school be safe.",
-    "Then, and only then, can you enter the Learning Stations...",
-    "...where ancient AI wisdom awaits to make you stronger.",
-    "The future of free knowledge depends on you, Guardian.",
-    "Now go! Defend the school! Push away the Big Tech invaders!"
+    "Bienvenue, Gardien...",
+    "Tu es un gardien d'école de l'ère viking, réveillé en l'an 2025.",
+    "Ta mission sacrée : protéger les lieux du savoir contre ceux qui veulent contrôler la connaissance.",
+    "Mais les ennemis que tu affrontes sont différents de tout ce que tu as connu...",
+    "Ce sont les Géants de la Big Tech - des corporations qui cherchent à monopoliser l'information et contrôler les esprits.",
+    "Adobe, AWS, Apple, Google, Microsoft, Teams... Ils encerclent l'école, bloquant l'indépendance et la sécurité.",
+    "Ta mission est claire : Repousse ces envahisseurs loin de l'enceinte de l'école !",
+    "Utilise ta force pour éloigner chaque logo du centre.",
+    "Ce n'est que lorsque les six ennemis seront bannis que l'école sera en sécurité.",
+    "Alors, et seulement alors, tu pourras entrer dans les Stations d'Apprentissage...",
+    "...où la sagesse ancestrale de l'IA t'attend pour te rendre plus fort.",
+    "L'avenir du savoir libre dépend de toi, Gardien.",
+    "Maintenant, vas-y ! Défends l'école ! Repousse les envahisseurs Big Tech !"
 ];
 
 export default function Tutorial() {
@@ -43,10 +43,10 @@ export default function Tutorial() {
                 </div>
                 <div className="tutorial-buttons">
                     <button className="tutorial-btn tutorial-skip" onClick={handleSkip}>
-                        Skip Tutorial
+                        Passer le tutoriel
                     </button>
                     <button className="tutorial-btn tutorial-next" onClick={handleNext}>
-                        {phase < tutorialStory.length - 1 ? "Next" : "Begin Mission"}
+                        {phase < tutorialStory.length - 1 ? "Suivant" : "Commencer la mission"}
                     </button>
                 </div>
                 <div className="tutorial-progress">

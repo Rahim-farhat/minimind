@@ -28,7 +28,7 @@ export default function ProjectModal() {
                 setIsVisible(false);
               }}
             >
-              Close
+              Fermer
             </button>
           </div>
         </div>

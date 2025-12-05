@@ -9,7 +9,7 @@ export default function ReactUI() {
   return (
     <>
       <Tutorial />
-      <p className="controls-message">Tap/Click around to move</p>
+      <p className="controls-message">Touchez/Cliquez pour vous déplacer</p>
       <CameraController />
       <SocialModal />
       <EmailModal />

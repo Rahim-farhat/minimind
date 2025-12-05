@@ -3,170 +3,201 @@ import { isStationModalVisibleAtom, selectedStationAtom } from "../store";
 
 const stationContent = {
     classification: {
-        title: "Classification Hut: Hardware Classification",
+        title: "🤖 L'Apprentissage Automatique (Machine Learning)",
         content: `
-# Understanding Image Classification with TF.js KNN
+# Qu'est-ce que l'Apprentissage Automatique ?
 
-## What is K-Nearest Neighbors (KNN)?
-KNN is a simple machine learning algorithm that classifies items based on how similar they are to labeled examples.
+## Introduction
+L'apprentissage automatique (ou Machine Learning en anglais) est une branche de l'intelligence artificielle qui permet aux ordinateurs d'apprendre à partir de données, sans être explicitement programmés pour chaque tâche.
 
-## How It Works
-1. **Training**: You provide example images labeled as "réparable" (repairable) or "obsolète" (obsolete)
-2. **Feature Extraction**: The model extracts features from each image
-3. **Distance Calculation**: When classifying a new image, it measures the "distance" to all training examples
-4. **Decision**: The K nearest examples vote on the classification
+## Comment ça marche ?
+Imaginez que vous voulez apprendre à un ordinateur à reconnaître des chats dans des photos :
+- **Étape 1** : Vous montrez des milliers de photos de chats à l'ordinateur
+- **Étape 2** : L'ordinateur analyse ces images et trouve des motifs communs
+- **Étape 3** : Il peut maintenant reconnaître de nouveaux chats qu'il n'a jamais vus !
 
-## Key Concepts
-- **Distance Metrics**: How we measure similarity between images
-- **K Value**: Number of neighbors to consider (e.g., K=5 means 5 nearest neighbors vote)
-- **Feature Space**: Multi-dimensional space where images are represented
+## Les trois types principaux
 
-## Why TensorFlow.js?
-- Runs directly in the browser
-- No server needed for predictions
-- Privacy-friendly (data stays local)
-- Real-time classification
+### Apprentissage supervisé
+L'ordinateur apprend avec des exemples étiquetés.
+- Exemple : "Voici une photo de chat" → l'ordinateur apprend ce qu'est un chat
 
-## Try It Out
-Upload hardware images and see how the model classifies them based on visual features!
+### Apprentissage non supervisé
+L'ordinateur trouve des structures cachées dans les données.
+- Exemple : Regrouper des clients similaires sans leur dire quoi chercher
+
+### Apprentissage par renforcement
+L'ordinateur apprend par essai et erreur, comme un jeu vidéo.
+- Exemple : Une IA qui apprend à jouer aux échecs en jouant des millions de parties
+
+## Exemples du quotidien
+- **Netflix** : Recommande des films basés sur vos goûts
+- **Spotify** : Crée des playlists personnalisées
+- **Google Photos** : Reconnaît les visages dans vos photos
+- **Filtres anti-spam** : Détectent les emails indésirables
+
+## Pourquoi c'est important ?
+L'apprentissage automatique est partout autour de nous et transforme notre façon de vivre, travailler et interagir avec la technologie !
     `
     },
     chatbot: {
-        title: "Chatbot Tower: NIRD Query System",
+        title: "💬 Le Traitement du Langage Naturel (NLP)",
         content: `
-# Understanding Chatbot AI with Embeddings
+# Qu'est-ce que le Traitement du Langage Naturel ?
 
-## What are Embeddings?
-Embeddings convert text into numerical vectors that capture semantic meaning. Similar concepts have similar vectors.
+## Introduction
+Le Traitement du Langage Naturel (Natural Language Processing ou NLP) permet aux ordinateurs de comprendre, interpréter et générer le langage humain - comme le français ou l'anglais.
 
-## How the Chatbot Works
-1. **Query Processing**: Your question is converted to an embedding vector
-2. **Similarity Search**: Find the most similar questions in the knowledge base
-3. **Response Generation**: Return the answer associated with the closest match
-4. **Context Awareness**: Maintains conversation context
+## Le défi
+Les humains communiquent de manière complexe :
+- Nous utilisons l'ironie et le sarcasme
+- Les mots ont plusieurs sens selon le contexte
+- Nous faisons des fautes d'orthographe
+- Nous utilisons de l'argot et des expressions
 
-## Simple JS Embeddings
-Instead of complex neural networks, we use:
-- **TF-IDF**: Term Frequency-Inverse Document Frequency
-- **Word Vectors**: Pre-computed word similarities
-- **Cosine Similarity**: Measure angle between vectors
+## Comment ça fonctionne ?
 
-## Example Query Flow
-\`\`\`
-User: "How do I migrate to Linux?"
-↓
-Embedding: [0.2, 0.8, 0.1, ...]
-↓
-Find Similar: "Linux migration guide" [0.19, 0.82, 0.09, ...]
-↓
-Response: "Here's how to migrate to Linux..."
-\`\`\`
+### Tokenisation
+Découper le texte en petits morceaux (mots ou sous-mots).
+- "J'aime les pizzas" → ["J'", "aime", "les", "pizzas"]
 
-## Benefits
-- Fast response times
-- Transparent decision making
-- Works offline with local data
-- Easy to inspect and debug
+### Analyse syntaxique
+Comprendre la structure grammaticale.
+- Qui fait quoi ? Sujet, verbe, complément
 
-## NIRD Focus
-Answers questions about open-source software, digital sovereignty, and libre alternatives.
+### Analyse sémantique
+Comprendre le sens et l'intention.
+- "Il fait un froid de canard" → Il fait très froid (pas d'oiseau !)
+
+## Applications courantes
+
+### Assistants vocaux
+- Siri, Alexa, Google Assistant comprennent vos questions
+
+### Traduction automatique
+- Google Translate, DeepL traduisent entre langues
+
+### Chatbots
+- Service client automatisé, assistants virtuels
+
+### Analyse de sentiments
+- Savoir si un avis client est positif ou négatif
+
+## Les modèles modernes
+Les grands modèles de langage (comme GPT) peuvent :
+- Écrire des textes
+- Répondre à des questions
+- Résumer des documents
+- Programmer du code !
+
+## C'est fascinant car...
+Le langage est ce qui nous rend humains. Apprendre aux machines à le comprendre est l'un des plus grands défis de l'IA !
     `
     },
     "image-recognition": {
-        title: "Image Recognition Lab: Libre vs. Proprietary Detection",
+        title: "👁️ La Vision par Ordinateur (Computer Vision)",
         content: `
-# Understanding Convolutional Neural Networks (CNNs)
+# Qu'est-ce que la Vision par Ordinateur ?
 
-## What is MobileNet?
-MobileNet is a lightweight CNN designed for mobile and web applications. It can recognize objects in images efficiently.
+## Introduction
+La vision par ordinateur permet aux machines de "voir" et comprendre les images et vidéos, comme le font nos yeux et notre cerveau.
 
-## How CNNs Work
-1. **Convolution Layers**: Scan the image with filters to detect features (edges, textures, patterns)
-2. **Pooling**: Reduce image size while keeping important features
-3. **Feature Maps**: Build hierarchical representations
-4. **Classification**: Final layer decides what the image contains
+## Comment un ordinateur voit-il ?
+Pour nous, une photo de chien est évidente. Pour un ordinateur, c'est juste une grille de nombres !
+- Chaque pixel = un nombre (ou 3 pour les couleurs RGB)
+- Une image 1000x1000 = 1 million de nombres à analyser
 
-## Convolutions Explained
-Think of a convolution as sliding a small window across the image:
-- Each window position produces one number
-- Different filters detect different features
-- Early layers: simple features (edges)
-- Deep layers: complex features (logos, interfaces)
+## Les techniques clés
 
-## Transfer Learning
-Instead of training from scratch:
-1. Use pre-trained MobileNet (trained on millions of images)
-2. Add custom classification layer
-3. Train only the final layer on "libre vs. proprio" examples
+### Détection d'objets
+Trouver et localiser des objets dans une image.
+- Exemple : Voitures autonomes qui détectent piétons et panneaux
 
-## Teachable Machine
-Google's tool that makes this accessible:
-- Visual training interface
-- Automatic data augmentation
-- Export to TensorFlow.js
-- No coding required for training
+### Classification d'images
+Identifier ce que représente une image.
+- "Cette photo contient un chat"
 
-## Real-Time Detection
-The webcam feed is processed:
-- 30+ times per second
-- Each frame classified
-- Confidence scores displayed
-- Instant feedback
+### Segmentation
+Découper l'image en régions significatives.
+- Séparer le sujet de l'arrière-plan
 
-## Applications
-Detect libre software interfaces, proprietary logos, and help users identify their software stack.
+### Reconnaissance faciale
+Identifier des visages spécifiques.
+- Déverrouiller votre téléphone avec votre visage
+
+## Les réseaux de neurones convolutifs (CNN)
+C'est la technologie star de la vision par ordinateur :
+- Ils analysent l'image par petites zones
+- Détectent d'abord les formes simples (lignes, courbes)
+- Puis des formes plus complexes (yeux, roues)
+- Enfin des objets entiers (visages, voitures)
+
+## Applications dans la vie réelle
+- **Médecine** : Détecter des tumeurs dans des radios
+- **Agriculture** : Identifier les maladies des plantes
+- **Sécurité** : Vidéosurveillance intelligente
+- **Réseaux sociaux** : Filtres et effets en temps réel
+- **E-commerce** : Recherche par image
+
+## Fun fact
+Les meilleurs systèmes de vision par ordinateur dépassent parfois les humains pour certaines tâches, comme la détection de certains cancers !
     `
     },
     "data-sovereignty": {
-        title: "Data Sovereignty Post: Bayesian Classification",
+        title: "🧠 Les Réseaux de Neurones et le Deep Learning",
         content: `
-# Understanding Bayesian Classification
+# Qu'est-ce que le Deep Learning ?
 
-## What is Bayesian Classification?
-A probabilistic approach to classification based on Bayes' Theorem. It calculates the probability of each class given the evidence.
+## Introduction
+Le Deep Learning (apprentissage profond) est une sous-catégorie de l'apprentissage automatique qui utilise des réseaux de neurones artificiels inspirés du cerveau humain.
 
-## Bayes' Theorem
-\`\`\`
-P(Class|Evidence) = P(Evidence|Class) × P(Class) / P(Evidence)
-\`\`\`
+## Le neurone artificiel
+Inspiré des neurones biologiques :
+- **Entrées** : Reçoit des informations (comme les dendrites)
+- **Traitement** : Calcule une somme pondérée
+- **Sortie** : Envoie un signal si le seuil est atteint (comme l'axone)
 
-**In plain English**: 
-"What's the probability this is a high-risk scenario, given what we observed?"
+## Structure d'un réseau de neurones
 
-## How the Quiz Works
-1. **Questions**: Each answer provides evidence about data sovereignty risks
-2. **Prior Probabilities**: Initial beliefs about risk levels
-3. **Likelihood**: How likely each answer is for each risk level
-4. **Posterior**: Updated probabilities after each answer
+### Couche d'entrée
+Reçoit les données brutes (pixels, texte, sons...)
 
-## Example
-**Question**: "Where is your data stored?"
-- Answer: "US cloud provider"
-- Evidence suggests: Higher sovereignty risk
-- Model updates: Risk probability increases
+### Couches cachées
+C'est là que la "magie" opère ! Plus il y a de couches, plus le réseau est "profond".
 
-## Explainable Decisions
-Unlike black-box models, Bayesian classification shows:
-- Which factors influenced the decision
-- How much each factor contributed
-- Probability distributions for all classes
-- Confidence in the prediction
+### Couche de sortie
+Donne le résultat final (prédiction, classification...)
 
-## Threshold Tweaking
-You can adjust decision boundaries:
-- **Conservative**: Flag more scenarios as risky
-- **Balanced**: Equal false positives/negatives
-- **Permissive**: Only flag obvious risks
+## Pourquoi "profond" ?
+- Réseaux classiques : 1-2 couches cachées
+- Deep Learning : Dizaines voire centaines de couches
+- Plus de couches = capacité à apprendre des concepts plus abstraits
 
-## Why This Matters
-Data sovereignty is about:
-- Where your data is stored
-- Who has access to it
-- Which laws apply
-- Your control over it
+## Comment apprend-il ?
 
-## Interactive Learning
-Take the quiz, see the model's reasoning, adjust thresholds, and understand how AI makes decisions!
+### Forward propagation
+Les données traversent le réseau, couche par couche.
+
+### Calcul de l'erreur
+On compare la prédiction à la bonne réponse.
+
+### Backpropagation
+L'erreur remonte dans le réseau pour ajuster les poids.
+
+### Répétition
+Ce processus se répète des millions de fois !
+
+## Exemples révolutionnaires
+- **AlphaGo** : A battu le champion du monde de Go
+- **DALL-E** : Crée des images à partir de texte
+- **ChatGPT** : Dialogue de manière naturelle
+- **AlphaFold** : Prédit la structure des protéines
+
+## Le saviez-vous ?
+Un réseau de neurones moderne peut avoir des milliards de paramètres - plus que les connexions dans un cerveau humain !
+
+## L'avenir
+Le Deep Learning est au cœur des avancées les plus spectaculaires de l'IA. C'est un domaine passionnant et en constante évolution !
     `
     }
 };
